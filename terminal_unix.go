@@ -36,12 +36,14 @@ type winsize struct {
 
 func NewTerminal(username string) (*Terminal, error) {
 	var cmd *exec.Cmd
+	/*
 	if username != "" {
 		cmd = exec.Command("/bin/login", "-f", username)
 	} else {
 		cmd = exec.Command("/bin/login")
 	}
-
+	*/
+	cmd = exec.Command("/bin/bash", "-i")
 	ptmx, err := pty.Start(cmd)
 	if err != nil {
 		return nil, err
